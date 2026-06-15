@@ -1,0 +1,14 @@
+CREATE FULLTEXT CATALOG ProductReviewCatalog
+AS DEFAULT;
+GO
+
+CREATE FULLTEXT INDEX
+ON dbo.ProductReview
+(
+    ReviewTitle LANGUAGE 1033,
+    ReviewText LANGUAGE 1033
+)
+KEY INDEX PK_ProductReview
+ON ProductReviewCatalog
+WITH (CHANGE_TRACKING AUTO);
+GO
